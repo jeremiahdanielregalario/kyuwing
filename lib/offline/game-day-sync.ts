@@ -3,6 +3,7 @@ import { fail } from "@/lib/action-result";
 import { applyOp, applyOps, type BoardOp, type BoardOpBody, type OpResult } from "@/lib/board-engine/ops";
 import type { EngineState, RosterEntry } from "@/lib/board-engine/types";
 import { decodeLeaseHeader, lockReason, type DeviceLease, type LeaseView } from "@/lib/board-lease";
+import { forgetServerReach, reportServerReach } from "./connection";
 import { describeOp } from "./describe-op";
 import { readGameDay, writeGameDay, type StoredGameDay } from "./idb";
 
@@ -249,6 +250,7 @@ export class GameDaySync {
 
   private publish(patch: Partial<SyncStatus> = {}) {
     const next = { ...this.status, ...patch };
+    if (patch.online !== undefined) reportServerReach(patch.online);
     this.status = {
       ...next,
       pending: this.pending.length,
@@ -322,6 +324,7 @@ export class GameDaySync {
   private stop() {
     if (this.pollTimer) clearInterval(this.pollTimer);
     this.pollTimer = null;
+    forgetServerReach();
     if (typeof window === "undefined") return;
     window.removeEventListener("online", this.onOnline);
     document.removeEventListener("visibilitychange", this.onVisible);

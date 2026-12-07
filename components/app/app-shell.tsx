@@ -5,6 +5,7 @@ import { Logo, OrgBadge } from "@/components/logo";
 import { SignOutButton } from "@/components/app/sign-out-button";
 import { InstallAppButton, InstallReminder } from "@/components/install-app";
 import { SoundToggle } from "@/components/app/sound-toggle";
+import { OfflineNavGuard } from "@/components/app/offline-nav-guard";
 
 export function AppShell({
   name,
@@ -105,6 +106,7 @@ export function AppShell({
 
       <MobileNav currentGameDayId={currentGameDayId} />
       <InstallReminder />
+      <OfflineNavGuard />
     </div>
   );
 }

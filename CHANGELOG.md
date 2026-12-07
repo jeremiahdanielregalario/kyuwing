@@ -6,6 +6,7 @@ All notable changes to Kyuwing are documented here. The format follows [Keep a C
 
 ### Changed
 
+- **Offline warnings** — while the tablet is offline, opening a page that isn't saved on it (Players, Reports, Settings, …) shows an **Internet needed** box instead of leaving the board for a blank offline page. And when the tablet is still offline 30 minutes before the reservation ends, a **Connect to save** box reminds the queue master to get online so the day's changes reach the web app before the game day ends.
 - **Levels in match history** — a player's games and the board's **Match history** now show each player's colour-coded level beside their nickname, as on the board.
 - **Recency score scaled 1–100** — the recency score on each badge (Players, the player database and the public roster) is now scaled across everyone with history: the most active player scores 100, the least active 1, and the rest in proportion. The sort order is unchanged, and the bands (Playing often and so on) are worked out as before.
 - **Selecting cells on a phone** — on the fees Sheet (the finance officer's shared link and the Fees page), touch now selects like a mouse: tap a cell and drag the round handles on the selection's corners, or press and hold a cell and drag across the others. The table scrolls along at its edge, and a quick swipe still just scrolls. This replaces tapping one corner and then the other.
