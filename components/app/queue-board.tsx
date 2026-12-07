@@ -71,6 +71,7 @@ import {
   ArrowRightToLine,
 } from "lucide-react";
 import { BoardLock } from "@/components/app/board-lock";
+import { OfflineSaveReminder } from "@/components/app/offline-save-reminder";
 import { RejectedChanges } from "@/components/app/rejected-changes";
 import { keepGameDayPages } from "@/lib/offline/keep-pages";
 import { syncLabel, useOfflineGameDay } from "@/components/app/use-offline-game-day";
@@ -1480,6 +1481,7 @@ export function QueueBoard({
       <SavingPill show={pending} />
       <RejectedChanges changes={syncStatus.rejected} onDismiss={dismissRejected} />
       <BoardLock status={syncStatus} onTakeOver={takeOver} />
+      <OfflineSaveReminder gameDay={state.gameDay} status={syncStatus} />
       <DndContext
         sensors={sensors}
         collisionDetection={collisionFor}

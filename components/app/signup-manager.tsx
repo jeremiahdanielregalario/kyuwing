@@ -21,6 +21,7 @@ import {
 import { toast } from "sonner";
 import { BracketSpread } from "@/components/app/bracket-spread";
 import { BoardLock } from "@/components/app/board-lock";
+import { OfflineSaveReminder } from "@/components/app/offline-save-reminder";
 import { RejectedChanges } from "@/components/app/rejected-changes";
 import { useOfflineGameDay } from "@/components/app/use-offline-game-day";
 import { toBoardData } from "@/lib/board-engine/view";
@@ -159,6 +160,7 @@ export function SignupManager({
     <div className="grid grid-cols-1 gap-5 xl:grid-cols-[minmax(0,1fr)_350px]">
       <RejectedChanges changes={syncStatus.rejected} onDismiss={dismissRejected} />
       <BoardLock status={syncStatus} onTakeOver={takeOver} />
+      <OfflineSaveReminder gameDay={state.gameDay} status={syncStatus} />
       <SavingPill show={pending} />
       <div className="space-y-4">
         <BracketSpread

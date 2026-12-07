@@ -15,6 +15,7 @@ import {
 import { toast } from "sonner";
 import { FeeSheet } from "@/components/app/fee-sheet";
 import { BoardLock } from "@/components/app/board-lock";
+import { OfflineSaveReminder } from "@/components/app/offline-save-reminder";
 import { RejectedChanges } from "@/components/app/rejected-changes";
 import { useOfflineGameDay } from "@/components/app/use-offline-game-day";
 import { toFeeReport } from "@/lib/board-engine/view";
@@ -224,6 +225,7 @@ export function FeeLedger({ bootstrap }: { bootstrap: GameDayBootstrap }) {
     <div className="space-y-5">
       <RejectedChanges changes={syncStatus.rejected} onDismiss={dismissRejected} />
       <BoardLock status={syncStatus} onTakeOver={takeOver} />
+      <OfflineSaveReminder gameDay={state.gameDay} status={syncStatus} />
       <div className="border-line bg-paper rounded-2xl border px-4 py-3 text-[13px] leading-relaxed">
         <div className="flex flex-wrap items-center justify-between gap-2">
           <p className="text-muted text-[10px] font-bold tracking-[0.14em] uppercase">Base fee</p>
