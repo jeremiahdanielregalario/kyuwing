@@ -9,6 +9,7 @@ import { formatClock } from "@/lib/datetime";
 import { Button, buttonVariants } from "@/components/ui/button";
 import { Input, Select } from "@/components/ui/input";
 import { Modal } from "@/components/ui/modal";
+import { TeamNames } from "@/components/app/player-history";
 import { cn } from "@/lib/utils";
 
 /** How a finished game counts, from the board's match DTO. */
@@ -187,13 +188,13 @@ export function MatchHistoryDialog({
               </div>
               <p
                 className={cn(
-                  "mt-1 text-[14px] leading-snug",
-                  record === "unrecorded" && "text-muted line-through decoration-1",
+                  "mt-1 flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[14px] leading-snug",
+                  record === "unrecorded" && "text-muted line-through decoration-1 opacity-70",
                 )}
               >
-                <span className="font-semibold">{match.team1.map((row) => row.nickname).join(" & ")}</span>
-                <span className="text-muted mx-1.5 text-[12px]">vs</span>
-                <span className="font-semibold">{match.team2.map((row) => row.nickname).join(" & ")}</span>
+                <TeamNames team={match.team1} />
+                <span className="text-muted text-[12px]">vs</span>
+                <TeamNames team={match.team2} />
               </p>
 
               {isEditing ? (
